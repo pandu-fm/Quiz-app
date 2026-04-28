@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Faculty, Level, Chapter, Question
+from .models import Faculty, Level, Chapter, Question, WrongAnswer, ShortcutSheet
 
 class FacultySerializer(serializers.ModelSerializer):
     class Meta:
@@ -26,5 +26,27 @@ class AdminQuestionSerializer(serializers.ModelSerializer):
         model = Question
         fields = '__all__'
 
-# We need a serializer for when they submit, we can just return a dict, or define a specific serializer.
-# I'll just return a dictionary in the view.
+class QuestionWithAnswerSerializer(serializers.ModelSerializer):
+    chapter_name = serializers.SerializerMethodField()
+
+    def get_chapter_name(self, obj):
+        return obj.chapter.name
+
+    class Meta:
+        model = Question
+        fields = ['id', 'chapter', 'chapter_name', 'question_text',
+                  'option_a', 'option_b', 'option_c', 'option_d', 'correct_answer', 'explanation']
+
+
+class WrongAnswerSerializer(serializers.ModelSerializer):
+    question = QuestionWithAnswerSerializer()
+
+    class Meta:
+        model = WrongAnswer
+        fields = ['id', 'question', 'wrong_count', 'last_attempted', 'notes']
+
+
+class ShortcutSheetSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ShortcutSheet
+        fields = ['id', 'level', 'title', 'source_url', 'data', 'created_at']

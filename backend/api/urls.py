@@ -5,7 +5,9 @@ from .views import (
     ChapterListView, ChapterDetailView,
     QuestionListView, QuestionDetailView,
     CombinedQuestionListView,
-    SubmitAttemptView
+    SubmitAttemptView,
+    WrongAnswerListView, WrongAnswerDetailView,
+    ShortcutSheetListView, ShortcutSheetDetailView,
 )
 
 urlpatterns = [
@@ -19,4 +21,8 @@ urlpatterns = [
     path('questions/<int:pk>/', QuestionDetailView.as_view(), name='question-detail'),
     path('questions/combined/', CombinedQuestionListView.as_view(), name='combined-question-list'),
     path('submit-attempt/', SubmitAttemptView.as_view(), name='submit-attempt'),
+    path('wrong-answers/', WrongAnswerListView.as_view(), name='wrong-answer-list'),
+    path('wrong-answers/<int:question_id>/', WrongAnswerDetailView.as_view(), name='wrong-answer-detail'),
+    path('shortcuts/', ShortcutSheetListView.as_view(), name='shortcut-list'),
+    path('shortcuts/<int:pk>/', ShortcutSheetDetailView.as_view(), name='shortcut-detail'),
 ]
